@@ -1,0 +1,15 @@
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+import joblib
+
+# 1. Simple Data: [1,2] are Small (0), [10,11] are Big (1)
+X = [[1], [2], [10], [11]]
+y = [0, 0, 1, 1]
+
+# 2. Train the "Brain"
+model = LogisticRegression()
+model.fit(X, y)
+
+# 3. Save it
+joblib.dump(model, 'model.pkl')
+print("The brain has finished learning!")

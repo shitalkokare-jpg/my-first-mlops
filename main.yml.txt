@@ -1,0 +1,10 @@
+name: Run-My-Machine-Learning
+on: [push] # Do this every time I save code to GitHub
+
+jobs:
+  my-job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3 # Pick up my files
+      - run: pip install -r requirements.txt # Install tools
+      - run: python train.py # Run the training
